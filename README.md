@@ -1,88 +1,116 @@
-# 🌟 Kshitij Agarwal — 1st Year B.Tech CSE Portfolio
+# SignVoice
 
-A clean, honest, and modern personal developer website built for **Kshitij Agarwal** (Newly enrolled 1st-Year B.Tech Computer Science student). 
+An open-source starter project for an Indian Sign Language (ISL) communication assistant.
 
-Designed with 100% genuine beginner-friendly content: no fake claims, no exaggerated experience — just an authentic look at starting college, learning C programming, building first web pages, and setting exciting 4-year engineering goals!
+> **Honest capability note:** this repository is a functional application scaffold, not a trained ISL translator. It does not claim to recognize signs yet. The webcam page currently provides camera access and a clear model-status placeholder. Connect and validate a real ISL model before enabling sign predictions.
 
----
+## What is included
 
-## 📁 File Structure
+- Next.js + TypeScript web app with a dark, accessible interface
+- Camera preview and permission handling
+- Browser text-to-speech
+- Browser speech-to-text where supported
+- English, Hindi and Hinglish output selection (UI preference; translation quality is not implied)
+- Emergency phrase shortcuts
+- FastAPI backend with health and model-status endpoints
+- AI-engine integration contract and evaluation checklist
+- Basic backend tests, environment examples and project documentation
 
+## Architecture
+
+```text
+Browser (Next.js)
+  ├── Camera / microphone permissions
+  ├── Web Speech APIs (browser-dependent)
+  ├── Local UI state
+  └── API client ───────────────> FastAPI
+                                    ├── /health
+                                    └── /v1/model/status
+
+Future model pipeline (not yet connected)
+  Video frames -> hand landmarks -> temporal/static model -> calibrated prediction
 ```
-student-portfolio/
-│
-├── index.html                   # Main website with all sections & chatbot
-├── style.css                    # Styling, Dark/Light modes & glassmorphism
-├── script.js                    # Typing effect, 10 starter labs pagination & chatbot
-├── PRACTICAL_ASSIGNMENT_GUIDE.md # Ready-to-copy handwritten lab writeup (Q1-Q3)
-└── README.md                    # Quick guide & deployment steps
+
+MediaPipe hand landmarks are not an ISL recognition model. A real ISL model, licensed data, signer-independent evaluation and uncertainty rejection are required before claiming translation.
+
+## Requirements
+
+- Node.js 20+
+- Python 3.10+
+- A modern browser; camera access generally requires HTTPS or localhost
+
+## Run the frontend
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local
+npm run dev
 ```
 
----
+Open http://localhost:3000.
 
-## 🎯 What is Inside This Website
+## Run the backend
 
-1. **Home / Hero**:
-   - Status badge: *"Just Entered College • 1st Year B.Tech CSE Undergrad"*
-   - Dynamic typing animation: *"a 1st Year B.Tech CSE Student"*, *"learning C programming"*, *"building my first websites"*
-   - Action buttons: **View 10 Starter Projects**, **My Milestones & Goals**, **My Hobbies**, **Contact Me**
-   - Clickable profiles: GitHub, LinkedIn, Email.
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
 
-2. **About Me**:
-   - An honest, refreshing intro explaining that you have just started college, are building fundamentals from scratch, and are excited about technology.
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
 
-3. **Education**:
-   - B.Tech CSE (2025–2029, Enrolled 1st Year)
-   - Class XII (Senior Secondary, Science Stream)
-   - Class X (High School)
+Backend docs: http://localhost:8000/docs
 
-4. **What I Am Learning (Skills)**:
-   - C Language (syntax, loops, functions, variables)
-   - HTML5 & CSS3 (page layout, colors, flexbox)
-   - Tools: VS Code, Git/GitHub basics, Windows Command Prompt
-   - Personal Strengths: Curiosity, consistency, patience, teamwork.
+## Environment
 
-5. **10 Starter Projects & Lab Exercises (With Pagination)**:
-   - Switch between **Page 1 (1 to 5)**, **Page 2 (6 to 10)**, or **View All 10**:
-     1. *Personal Developer Portfolio Website* (HTML/CSS/JS)
-     2. *Simple Menu-Driven Calculator in C* (switch-case arithmetic)
-     3. *Number Guessing Game in C* (loops & random numbers)
-     4. *Student Marks & Grade Calculator in C* (arrays & else-if)
-     5. *Digital Student Bio Card* (CSS styling practice)
-     6. *Temperature Unit Converter in C* (formula application)
-     7. *Prime Number & Even/Odd Checker in C* (modulus logic)
-     8. *Daily Study Task Checklist* (beginner DOM list)
-     9. *Computer Fundamentals Quiz Page* (HTML forms & score counter)
-     10. *Portfolio AI Assistant Bot* (interactive widget)
-   - Click *"How I Built It"* on any card to see a modal popup explaining what you learned.
+Frontend `.env.local`:
 
-6. **My Milestones & Goals**:
-   - *Completed Steps:* Entering college B.Tech CSE, launching this first website, writing first C programs.
-   - *Upcoming Goals:* Mastering basic Data Structures in Semester 2, joining a college coding club, entering a first hackathon.
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
 
-7. **My Hobbies & Interests**:
-   - Casual Gaming, Tech YouTube channels, Cricket & Badminton, Listening to Music, Chess & Puzzles, Making Friends in College.
+Backend `.env` is optional for this scaffold. See `backend/.env.example`.
 
-8. **🤖 In-Browser Student AI Chatbot**:
-   - Floating button in the bottom-right corner.
-   - Answers questions about your starter code, what you are learning, your goals, and contact info.
+## Current feature status
 
----
+| Feature | Status |
+|---|---|
+| Camera preview | Implemented |
+| Speech synthesis | Implemented (browser voice availability varies) |
+| Speech recognition | Implemented where browser supports it |
+| Emergency phrase buttons | Implemented as local phrase shortcuts |
+| ISL alphabet recognition | Not implemented; requires a validated model |
+| ISL vocabulary recognition | Not implemented; requires a validated model |
+| Two-way live translation | UI foundation only |
+| Offline recognition | Not implemented |
+| 3D sign avatar | Not implemented |
 
-## 📝 For Your College Practical Notebook
+## Dataset and licensing
 
-Open [`PRACTICAL_ASSIGNMENT_GUIDE.md`](file:///C:/Users/hp/.gemini/antigravity/scratch/student-portfolio/PRACTICAL_ASSIGNMENT_GUIDE.md). It is written specifically for you to copy into your handwritten notebook:
-- Header block with student details
-- Q1, Q2, Q3 with Aim, Tools, Procedure, AI Prompts used, Result, and Conclusion
-- Instructions on which 8 screenshots to paste
-- URLs section for GitHub and Vercel.
+Do not scrape or redistribute datasets/dictionaries without permission. Check each dataset's license, access conditions, consent requirements and permitted use. Keep dataset files and trained model weights out of this repository unless redistribution is explicitly allowed.
 
----
+## Safety and privacy
 
-## 🚀 How to View & Deploy for Free
+- Camera and microphone access should be initiated by the user.
+- This scaffold does not upload camera frames or microphone audio to the backend.
+- Do not store raw video/audio by default.
+- Emergency phrases only display/speak a phrase; they do not call emergency services or contact anyone.
+- Do not use this as a substitute for a qualified interpreter in medical, legal or emergency situations.
 
-1. **View Locally**: Double-click `index.html` to open in Chrome or Edge.
-2. **Deploy to Vercel (Free)**:
-   - Create a free GitHub repo and push this folder.
-   - Go to [vercel.com](https://vercel.com) and import the repository.
-   - In 1 minute, you will get a live URL (e.g. `https://kshitij-agarwal-portfolio.vercel.app`) to write in your practical notebook!
+## Suggested development order
+
+1. Confirm the ISL scope with Deaf/HoH users and an ISL expert.
+2. Select a permitted dataset and document its license.
+3. Build a baseline recognizer and a signer-independent test split.
+4. Calibrate confidence and add an `unknown / please repeat` outcome.
+5. Test in realistic lighting, camera angles and signer variation.
+6. Only then expose predictions in the live UI.
+
+## License
+
+The original code in this repository is licensed under the MIT License. Third-party datasets, models, fonts and assets retain their own licenses.
